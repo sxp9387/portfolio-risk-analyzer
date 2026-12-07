@@ -1,0 +1,29 @@
+spring:
+  application:
+    name: portfolio-risk-analyzer
+  datasource:
+    url: ${DATABASE_URL:jdbc:postgresql://localhost:5432/portfolio}
+    username: ${DATABASE_USER:portfolio}
+    password: ${DATABASE_PASSWORD:portfolio}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate
+
+server:
+  error:
+    include-stacktrace: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+risk:
+  # Annual risk-free rate used in the Sharpe ratio (roughly the 3-month T-bill yield).
+  risk-free-rate: ${RISK_FREE_RATE:0.04}
+  market-data:
+    alpha-vantage-api-key: ${ALPHA_VANTAGE_API_KEY:}
+    base-url: https://www.alphavantage.co
+    cache-ttl: 12h
