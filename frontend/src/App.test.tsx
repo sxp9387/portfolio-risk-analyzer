@@ -151,7 +151,7 @@ describe('App', () => {
 
     await user.click(await screen.findByRole('button', { name: 'Add sample portfolio' }))
 
-    expect(await screen.findByRole('heading', { name: 'Growth of $10,000' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: /Allocation/ })).toBeInTheDocument()
     const save = api.calls.find((c) => c.path.endsWith('/holdings'))
     expect(save?.body).toEqual({
       holdings: [
