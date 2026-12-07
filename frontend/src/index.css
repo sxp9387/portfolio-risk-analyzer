@@ -120,7 +120,7 @@ body {
 
 .layout {
   display: grid;
-  grid-template-columns: 300px minmax(0, 1fr);
+  grid-template-columns: 320px minmax(0, 1fr);
   gap: 16px;
   align-items: start;
 }
@@ -163,6 +163,7 @@ input[aria-invalid='true'] {
   border-radius: 8px;
   padding: 7px 14px;
   cursor: pointer;
+  white-space: nowrap;
 }
 
 .button:disabled {
@@ -471,8 +472,12 @@ input[aria-invalid='true'] {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
   gap: 12px;
-  align-items: end;
+  align-items: start;
   margin: 12px 0;
+}
+
+.projection__submit {
+  grid-column: 1 / -1;
 }
 
 .projection__result {

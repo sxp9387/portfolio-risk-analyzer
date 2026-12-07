@@ -1,6 +1,6 @@
 import { CartesianGrid, Line, LineChart, ResponsiveContainer, Tooltip, XAxis, YAxis } from 'recharts'
 import type { PortfolioAnalysis } from '../lib/api'
-import { formatCompactCurrency, formatCurrency, formatDate } from '../lib/format'
+import { formatCompactCurrency, formatCurrency, formatDate, yearTicks } from '../lib/format'
 
 const AXIS_TICK = { fill: 'var(--text-secondary)', fontSize: 12 }
 const MARGIN = { top: 8, right: 16, bottom: 8, left: 8 }
@@ -33,6 +33,7 @@ function GrowthTooltip({ active, payload }: TooltipProps) {
 export default function GrowthChart({ analysis }: { analysis: PortfolioAnalysis }) {
   const data = analysis.growthOfTenThousand
   const last = data[data.length - 1]
+  const ticks = yearTicks(data.map((d) => d.date))
   return (
     <section className="card">
       <h2>Growth of $10,000</h2>
@@ -46,11 +47,11 @@ export default function GrowthChart({ analysis }: { analysis: PortfolioAnalysis 
             <CartesianGrid stroke="var(--grid)" vertical={false} />
             <XAxis
               dataKey="date"
-              tickFormatter={formatYear}
+              ticks={ticks.length >= 2 ? ticks : undefined}
+              tickFormatter={ticks.length >= 2 ? formatYear : formatDate}
               tick={AXIS_TICK}
               stroke="var(--axis)"
-              minTickGap={48}
-              interval="preserveStartEnd"
+              minTickGap={24}
             />
             <YAxis tickFormatter={formatCompactCurrency} tick={AXIS_TICK} stroke="var(--axis)" width={64} />
             <Tooltip content={<GrowthTooltip />} cursor={{ stroke: 'var(--axis)' }} />

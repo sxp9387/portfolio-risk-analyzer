@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { formatCompactCurrency, formatCurrency, formatDate, formatPercent, formatRatio, formatShares } from './format'
+import { formatCompactCurrency, formatCurrency, formatDate, formatPercent, formatRatio, formatShares, yearTicks } from './format'
 
 describe('format', () => {
   it('formats currency without cents and compactly for axes', () => {
@@ -25,5 +25,12 @@ describe('format', () => {
 
   it('keeps fractional shares', () => {
     expect(formatShares(12.5)).toBe('12.5')
+  })
+
+  it('places one tick at the first date of each new year', () => {
+    expect(yearTicks(['2021-12-10', '2021-12-31', '2022-01-07', '2022-06-03', '2023-01-06'])).toEqual([
+      '2022-01-07',
+      '2023-01-06',
+    ])
   })
 })

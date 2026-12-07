@@ -61,9 +61,11 @@ export function ProjectionPanel({ metrics, projection, running, error, onRun }: 
           'Blank uses this portfolio’s history',
           (metrics.annualizedVolatility * 100).toFixed(1),
         )}
-        <button type="submit" className="button" disabled={running}>
-          {running ? 'Simulating…' : 'Run 5,000 simulations'}
-        </button>
+        <div className="projection__submit">
+          <button type="submit" className="button" disabled={running}>
+            {running ? 'Simulating…' : 'Run 5,000 simulations'}
+          </button>
+        </div>
       </form>
       {(formError ?? error) && (
         <p className="field-error" role="alert">

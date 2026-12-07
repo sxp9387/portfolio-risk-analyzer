@@ -32,3 +32,8 @@ export function formatDate(isoDate: string): string {
     timeZone: 'UTC',
   })
 }
+
+/** One axis tick at the first date of each calendar year, so no year label repeats. */
+export function yearTicks(isoDates: string[]): string[] {
+  return isoDates.filter((date, i) => i > 0 && date.slice(0, 4) !== isoDates[i - 1].slice(0, 4))
+}
