@@ -1,0 +1,19 @@
+# Java / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+
+# Node / Vite
+node_modules/
+frontend/dist/
+frontend/coverage/
+*.log
+
+# IDEs
+.idea/
+.vscode/
+*.iml
+
+# Local secrets
+.env
+.env.*
+!.env.example
